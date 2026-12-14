@@ -7,6 +7,9 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './Map.css';
 
+const pinIcon = L.divIcon({ className: '', html: '<div style="width:22px;height:22px;border-radius:50% 50% 50% 0;background:#d81b60;border:2px solid #fff;transform:rotate(-45deg);box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>', iconSize: [22, 22], iconAnchor: [11, 22] });
+
+
 // Leaflet + OpenStreetMap: no API key needed (Google Maps key was missing).
 export default function Map() {
   const [center, setCenter] = useState({ lat: 41.410167, lng: 2.209742 });
@@ -21,7 +24,7 @@ export default function Map() {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }).addTo(map);
-    markerRef.current = L.marker([center.lat, center.lng]).addTo(map)
+    markerRef.current = L.marker([center.lat, center.lng], { icon: pinIcon }).addTo(map)
       .bindPopup(`Latitude: ${center.lat}<br>Longitude: ${center.lng}`).openPopup();
     mapRef.current = map;
     return () => { map.remove(); mapRef.current = null; };
