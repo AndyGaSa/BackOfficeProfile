@@ -3,18 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@material-ui/core": "^4.12.3",
-    "@material-ui/icons": "^4.11.2",
-    "@testing-library/jest-dom": "^5.14.1",
-    "@testing-library/react": "^11.2.7",
-    "@testing-library/user-event": "^12.8.3",
-    "google-map-react": "^2.1.10",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-redux": "^7.2.4",
-    "react-scripts": "^4.0.3",
-    "redux": "^4.1.1",
-    "web-vitals": "^1.1.2"
+    "@material-ui/core": "^4.12.4",
+    "@material-ui/icons": "^4.11.3",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "google-map-react": "^2.2.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
+    "react-scripts": "^5.0.1",
+    "redux": "^5.0.1",
+    "web-vitals": "^6.2.3"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -41,11 +41,25 @@
     ]
   },
   "devDependencies": {
-    "eslint": "^7.32.0",
-    "eslint-config-airbnb": "^18.2.1",
-    "eslint-plugin-import": "^2.24.1",
-    "eslint-plugin-jsx-a11y": "^6.4.1",
-    "eslint-plugin-react": "^7.24.0",
-    "eslint-plugin-react-hooks": "^4.2.0"
+    "eslint": "^10.17.0",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1"
+  },
+  "overrides": {
+    "@tootallnate/once": "^3.0.1",
+    "css-what": "^8.1.0",
+    "glob": "^15.0.3",
+    "nth-check": "^3.0.1",
+    "postcss": "^8.5.35",
+    "serialize-javascript": "^7.1.5",
+    "svgo": "^4.1.0",
+    "underscore": "^1.13.8",
+    "uuid": "^14.0.3",
+    "webpack-dev-middleware": "^8.8.0",
+    "webpack-dev-server": "^6.2.1",
+    "websocket-driver": "^0.8.3"
   }
 }
