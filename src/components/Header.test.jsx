@@ -1,4 +1,3 @@
-import React from 'react';
 import { screen, render } from '../utils/test.utils';
 import Header from './Header';
 

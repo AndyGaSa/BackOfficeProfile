@@ -1,11 +1,23 @@
-/* eslint-disable react/prop-types */
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   CssBaseline, Typography, Container, Button,
-} from '@material-ui/core';
-import PersonPinCircleIcon from '@material-ui/icons/PersonPinCircle';
+} from '@mui/material';
+import PersonPinCircleIcon from '@mui/icons-material/PersonPinCircle';
 import GoogleMapReact from 'google-map-react';
 import './Map.css';
+
+function LocationMarker({ latText, lngText }) {
+  return (
+    <div>
+      <div className="infoBox">
+        <p className="lat-text">{`Latitude: ${latText}`}</p>
+        <p className="lng-text">{`Longitude: ${lngText}`}</p>
+      </div>
+      <div className="pin" />
+      <div className="pulse" />
+    </div>
+  );
+}
 
 export default function Map() {
   const [center, setCenter] = useState({
@@ -18,23 +30,16 @@ export default function Map() {
     });
   }
   const zoom = 18;
-  const LocationMarker = ({ latText, lngText }) => (
-    <div>
-      <div className="infoBox">
-        <p className="lat-text">{`Latitude: ${latText}`}</p>
-        <p className="lng-text">{`Longitude: ${lngText}`}</p>
-      </div>
-      <div className="pin" />
-      <div className="pulse" />
-    </div>
-  );
   return (
     <>
       <CssBaseline />
       <Container maxWidth="md" className="MapContainer">
         <Typography component="div" style={{ backgroundColor: 'smokewhite', height: '70vh' }}>
           <GoogleMapReact
-            bootstrapURLKeys={{ key: process.env.REACT_APP_GOOGLE_MAPS_KEY }}
+            bootstrapURLKeys={{
+              key: import.meta.env.VITE_GOOGLE_MAPS_KEY
+                || import.meta.env.REACT_APP_GOOGLE_MAPS_KEY,
+            }}
             center={center}
             defaultZoom={zoom}
             className="GoogleMap"

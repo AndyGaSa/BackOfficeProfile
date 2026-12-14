@@ -10,6 +10,7 @@
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
@@ -26,5 +27,7 @@ yarn-error.log*
 /src/.scannerwork
 /.scannerwork
 
-#hide env file
+#hide env files (keep the example)
 .env
+.env.*
+!.env.example

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   FormHelperText,
   TextField,
@@ -9,7 +9,7 @@ import {
   FormControl,
   FormLabel,
   Button,
-} from '@material-ui/core';
+} from '@mui/material';
 
 import './UserForm.css';
 
@@ -20,9 +20,9 @@ export default function UserForm() {
   const [mailTitle, setMailTitle] = useState('');
   const [mailLegend, setMailLegend] = useState('');
   const [mailErrorTitle, setMailErrorTitle] = useState(false);
-  const [RadioValue, setRadioValue] = React.useState('');
-  const [RadioErrorText, setRadioErrorText] = React.useState('');
-  const [RadioError, setRadioError] = React.useState(false);
+  const [RadioValue, setRadioValue] = useState('');
+  const [RadioErrorText, setRadioErrorText] = useState('');
+  const [RadioError, setRadioError] = useState(false);
 
   const RadioHandleChange = (event) => {
     setRadioValue(event.target.value);
@@ -111,7 +111,7 @@ export default function UserForm() {
         </RadioGroup>
       </FormControl>
       <div>
-        <div htmlFor="Bio" className="BioForm">
+        <div className="BioForm">
           <span>Bio</span>
           <TextareaAutosize aria-label="empty textarea" placeholder="King of The North" className="TextArea" />
         </div>

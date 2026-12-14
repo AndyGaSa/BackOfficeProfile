@@ -1,4 +1,3 @@
-import React from 'react';
 import { screen, render, fireEvent } from '../utils/test.utils';
 import UserForm from './UserForm';
 

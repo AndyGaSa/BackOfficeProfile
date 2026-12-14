@@ -13,5 +13,3 @@ export default function StoreReducer(userInfo = {}, { type, payload }) {
 
   return newUserInfo;
 }
-
-module.exports = StoreReducer;

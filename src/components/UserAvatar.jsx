@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Avatar, IconButton } from '@material-ui/core';
-import EditIcon from '@material-ui/icons/Edit';
+import { useState } from 'react';
+import { Avatar, IconButton } from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
 import './UserAvatar.css';
 
 export default function UserAvatar() {
