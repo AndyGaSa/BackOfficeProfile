@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  CssBaseline, Typography, Container, Button,
+  CssBaseline, Container, Button,
 } from '@mui/material';
 import PersonPinCircleIcon from '@mui/icons-material/PersonPinCircle';
 import L from 'leaflet';
@@ -13,6 +13,7 @@ const pinIcon = L.divIcon({ className: '', html: '<div style="width:22px;height:
 // Leaflet + OpenStreetMap: no API key needed (Google Maps key was missing).
 export default function Map() {
   const [center, setCenter] = useState({ lat: 41.410167, lng: 2.209742 });
+  const [locationStatus, setLocationStatus] = useState('');
   const mapRef = useRef(null);
   const markerRef = useRef(null);
   const containerRef = useRef(null);
@@ -27,6 +28,9 @@ export default function Map() {
     markerRef.current = L.marker([center.lat, center.lng], { icon: pinIcon }).addTo(map)
       .bindPopup(`Latitude: ${center.lat}<br>Longitude: ${center.lng}`).openPopup();
     mapRef.current = map;
+    // The flex layout may settle after mount; make Leaflet re-measure so
+    // tiles fill the container instead of leaving grey bands.
+    requestAnimationFrame(() => map.invalidateSize());
     return () => { map.remove(); mapRef.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -40,21 +44,30 @@ export default function Map() {
   }, [center]);
 
   function getCurrentPosition() {
-    navigator.geolocation.getCurrentPosition((position) => {
-      setCenter({ lat: position.coords.latitude, lng: position.coords.longitude });
-    });
+    if (!navigator.geolocation) {
+      setLocationStatus('Geolocation is not available in this browser.');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocationStatus('');
+        setCenter({ lat: position.coords.latitude, lng: position.coords.longitude });
+      },
+      () => setLocationStatus('Could not get your location. Check location permissions.'),
+    );
   }
 
   return (
     <>
       <CssBaseline />
       <Container maxWidth="md" className="MapContainer">
-        <Typography component="div" style={{ backgroundColor: 'whitesmoke', height: '70vh' }}>
-          <div ref={containerRef} style={{ width: '100%', height: '55vh' }} aria-label="Map" />
+        <div className="MapCard">
+          <div ref={containerRef} className="MapCanvas" aria-label="Map" />
           <Button variant="contained" color="primary" startIcon={<PersonPinCircleIcon />} id="LocationButton" onClick={getCurrentPosition}>
             Get My Location
           </Button>
-        </Typography>
+          {locationStatus && <p className="MapStatus" role="status">{locationStatus}</p>}
+        </div>
       </Container>
     </>
   );

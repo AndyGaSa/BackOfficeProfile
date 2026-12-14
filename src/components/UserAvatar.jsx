@@ -1,18 +1,39 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Avatar, IconButton } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import './UserAvatar.css';
 
+// Local asset (public/avatar.svg): the previous hotlinked photo returns
+// HTTP 410, which left an empty circle. Initials are the fallback if the
+// image ever fails to load.
+const DEFAULT_AVATAR = '/avatar.svg';
+
 export default function UserAvatar() {
-  const [profileImg, setImg] = useState('https://peru21.pe/resizer/TXxtyJjG3tta6dCsEvqqccFw_zY=/1200x1200/smart/filters:format(jpeg):quality(75)/arc-anglerfish-arc2-prod-elcomercio.s3.amazonaws.com/public/MHTXJWI6VZFNNKIM3HM5LKBFWE.jpg');
+  const [profileImg, setImg] = useState(DEFAULT_AVATAR);
+  const objectUrlRef = useRef(null);
+
+  useEffect(() => () => {
+    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+  }, []);
+
   function onImageChange(event) {
-    if (event.target.files && event.target.files[0]) {
-      setImg(URL.createObjectURL(event.target.files[0]));
+    const file = event.target.files && event.target.files[0];
+    if (file) {
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = URL.createObjectURL(file);
+      setImg(objectUrlRef.current);
     }
   }
   return (
     <div className="UserAvatarDiv">
-      <Avatar alt="Jhon Snow" src={profileImg} className="UserAvatarImg" />
+      <Avatar
+        alt="Jhon Snow"
+        src={profileImg || undefined}
+        className="UserAvatarImg"
+        slotProps={{ img: { onError: () => setImg('') } }}
+      >
+        JS
+      </Avatar>
       <div>
         <label htmlFor="icon-button-file" className="editIconDiv">
           <input accept="image/*" className="inputUpload" onChange={onImageChange} id="icon-button-file" type="file" />
