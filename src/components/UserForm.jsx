@@ -98,8 +98,16 @@ export default function UserForm() {
         />
       </div>
       <FormControl component="fieldset" error={Boolean(radioErrorText)}>
-        <FormLabel className="RadioFormLabel" component="legend">Gender</FormLabel>
-        <RadioGroup aria-label="gender" id="radioButtons" name="gender1" value={radioValue} onChange={handleRadioChange}>
+        <FormLabel className="RadioFormLabel" component="legend">
+          Gender
+        </FormLabel>
+        <RadioGroup
+          aria-label="gender"
+          id="radioButtons"
+          name="gender1"
+          value={radioValue}
+          onChange={handleRadioChange}
+        >
           <FormControlLabel value="female" control={<Radio />} label="Female" />
           <FormControlLabel value="male" control={<Radio />} label="Male" />
           <FormHelperText>{radioErrorText}</FormHelperText>
@@ -115,11 +123,16 @@ export default function UserForm() {
           minRows={3}
           maxRows={8}
           value={bio}
-          onChange={(event) => { setBio(event.target.value); setSaved(false); }}
+          onChange={(event) => {
+            setBio(event.target.value);
+            setSaved(false);
+          }}
         />
       </div>
       {saved && (
-        <p className="SavedMessage" role="status">Profile saved</p>
+        <p className="SavedMessage" role="status">
+          Profile saved
+        </p>
       )}
       <Button variant="contained" type="submit" data-testid="saveButton" color="primary">
         SAVE

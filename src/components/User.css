@@ -1,20 +1,20 @@
-.UserContainer.MuiContainer-root{
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 100%;
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+.UserContainer.MuiContainer-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
 }
-.PortraitImg{
-    background-color: lightblue;
-    /* Fixed portrait band that never shrinks: with a long bio the old
+.PortraitImg {
+  background-color: lightblue;
+  /* Fixed portrait band that never shrinks: with a long bio the old
        fixed-height (80vh) column flex compressed this to a strip. */
-    flex: 0 0 200px;
-    height: 200px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    position: relative;
+  flex: 0 0 200px;
+  height: 200px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
 }

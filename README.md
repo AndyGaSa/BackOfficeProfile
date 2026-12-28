@@ -60,21 +60,23 @@ You can see a live demo deployed on Firebase on here: [DEMO](https://userprofile
 
 In the project directory, you can run:
 
-### `npm start` (or `npm run dev`)
+### `bun install`, then `bun run start` (or `bun run dev`)
 
 Runs the app in development mode with Vite.\
 Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
 
-### `npm test`
+### `bun run test`
 
-Runs the Vitest test suite once, with coverage.
+Runs the Bun test suite (`bun test`) once, with coverage.
 
-### `npm run build`
+### `bun run build`
 
 Builds the app for production to the `build` folder (the folder Firebase
 Hosting serves, see `firebase.json`).
 
-### `npm run preview`
+### `bun run preview`
+
+Also: `bun run lint` (ESLint), `bun run fmt` / `bun run fmt:check` (oxfmt), `bun run check` (lint + tests).
 
 Serves the production build locally to smoke-test it.
 

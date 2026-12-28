@@ -12,9 +12,12 @@ export default function UserAvatar() {
   const [profileImg, setImg] = useState(DEFAULT_AVATAR);
   const objectUrlRef = useRef(null);
 
-  useEffect(() => () => {
-    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+    },
+    [],
+  );
 
   function onImageChange(event) {
     const file = event.target.files && event.target.files[0];
@@ -36,7 +39,13 @@ export default function UserAvatar() {
       </Avatar>
       <div>
         <label htmlFor="icon-button-file" className="editIconDiv">
-          <input accept="image/*" className="inputUpload" onChange={onImageChange} id="icon-button-file" type="file" />
+          <input
+            accept="image/*"
+            className="inputUpload"
+            onChange={onImageChange}
+            id="icon-button-file"
+            type="file"
+          />
           <IconButton aria-label="upload picture" className="iconButton" component="span">
             <EditIcon style={{ color: 'white' }} />
           </IconButton>

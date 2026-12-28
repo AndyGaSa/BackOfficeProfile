@@ -1,54 +1,54 @@
-.UserForm{
-    width: 100%;
-    background-color: whitesmoke;
-    /* Top padding leaves room for the avatar overlapping the portrait. */
-    padding: 140px clamp(20px, 5vw, 48px) 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    box-sizing: border-box;
+.UserForm {
+  width: 100%;
+  background-color: whitesmoke;
+  /* Top padding leaves room for the avatar overlapping the portrait. */
+  padding: 140px clamp(20px, 5vw, 48px) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
 }
-.UserForm__UserMail{
-    display: flex;
-    gap: 16px;
+.UserForm__UserMail {
+  display: flex;
+  gap: 16px;
 }
-.UserForm__UserMail > div{
-    flex: 1 1 0;
-    min-width: 0;
+.UserForm__UserMail > div {
+  flex: 1 1 0;
+  min-width: 0;
 }
 @media screen and (max-width: 560px) {
-    .UserForm__UserMail{
-        flex-direction: column;
-    }
-}
-#radioButtons{
-    flex-direction: row;
-    flex-wrap: wrap;
-}
-.BioForm{
-    display: flex;
+  .UserForm__UserMail {
     flex-direction: column;
-    color: rgba(0, 0, 0, 0.54);
-    padding: 0;
-    font-size: 1rem;
-    font-family: "Roboto", "Helvetica", "Arial", sans-serif;
-    font-weight: 400;
-    line-height: 2;
-    letter-spacing: 0.00938em;
+  }
 }
-.TextArea{
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    font: inherit;
-    line-height: 1.5;
-    padding: 8px;
-    resize: vertical;
-    overflow-y: auto;
+#radioButtons {
+  flex-direction: row;
+  flex-wrap: wrap;
 }
-.SavedMessage{
-    margin: 0;
-    color: #1b5e20;
-    font-family: "Roboto", "Helvetica", "Arial", sans-serif;
-    font-weight: 500;
+.BioForm {
+  display: flex;
+  flex-direction: column;
+  color: rgba(0, 0, 0, 0.54);
+  padding: 0;
+  font-size: 1rem;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: 0.00938em;
+}
+.TextArea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  line-height: 1.5;
+  padding: 8px;
+  resize: vertical;
+  overflow-y: auto;
+}
+.SavedMessage {
+  margin: 0;
+  color: #1b5e20;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  font-weight: 500;
 }

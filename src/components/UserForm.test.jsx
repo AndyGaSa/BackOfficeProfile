@@ -13,7 +13,7 @@ describe('Given a UserForm component', () => {
       test('Then should render a text empty email error', () => {
         const saveButton = screen.getByTestId('saveButton');
         fireEvent.click(saveButton);
-        expect(screen.getByText('Username can\'t be empty')).toBeInTheDocument();
+        expect(screen.getByText("Username can't be empty")).toBeInTheDocument();
       });
     });
   });

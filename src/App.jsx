@@ -11,7 +11,6 @@ function App() {
         <User />
         <Map />
       </div>
-
     </div>
   );
 }

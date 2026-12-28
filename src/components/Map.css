@@ -1,30 +1,30 @@
-#LocationButton{
-    margin-top: 20px;
+#LocationButton {
+  margin-top: 20px;
 }
-.MapContainer.MuiContainer-root{
-    width: 100%;
-    max-width: 100%;
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+.MapContainer.MuiContainer-root {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
 }
-.MapCard{
-    background-color: whitesmoke;
-    padding: clamp(16px, 4vw, 35px) clamp(16px, 5vw, 50px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-sizing: border-box;
+.MapCard {
+  background-color: whitesmoke;
+  padding: clamp(16px, 4vw, 35px) clamp(16px, 5vw, 50px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
 }
-.MapCanvas{
-    width: 100%;
-    height: min(55vh, 520px);
-    min-height: 320px;
-    z-index: 0;
+.MapCanvas {
+  width: 100%;
+  height: min(55vh, 520px);
+  min-height: 320px;
+  z-index: 0;
 }
-.MapStatus{
-    margin: 12px 0 0;
-    color: rgba(0, 0, 0, 0.6);
-    font-family: "Roboto", "Helvetica", "Arial", sans-serif;
-    font-size: 0.875rem;
+.MapStatus {
+  margin: 12px 0 0;
+  color: rgba(0, 0, 0, 0.6);
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  font-size: 0.875rem;
 }
